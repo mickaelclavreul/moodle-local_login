@@ -41,6 +41,46 @@ Afterwards, run
 
 to complete the installation from the command line.
 
+## Configuration ##
+
+As a header, add the following code to display institution logo:
+```
+<div id="loginlogo" class="login-logo">
+            <img id="logoimage" src="url-to-image-configured-in-site" class="img-fluid" alt="alternative_text">
+        </div>
+<hr>
+```
+Template has been modified to get the same view as we originally had with core moodle own adaptation:
+```
+{{{pageheader}}}
+<div id="local-login-page">
+    <div class='idp-header'>
+        {{{header}}}
+    </div>
+    <div id="login_form" class="idp-login">
+        <div class="login-identityproviders">
+        {{#idplist}}
+                <a class="btn login-identityprovider-btn btn-block" href="{{url}}">
+                    {{#iconurl}}
+                        <img src="{{iconurl}}" width="24" height="24" alt="">
+                    {{/iconurl}}
+                    {{name}}
+                </a>
+ {{/idplist}}
+            </div>
+    </div>
+    <div class='idp-footer'>
+        {{{footer}}}
+    </div>
+    </div>
+{{#manual}}
+<div class="login-divider"></div>
+<i><a title="{{manualname}}" href="{{manualurl}}">{{manualname}}</a></i>
+{{/manual}}
+</div>
+{{{pagefooter}}}
+```
+This should present oidc connectors as centered buttons with link to manual login (for admins).
 ## License ##
 
 2022 Catalyst IT
